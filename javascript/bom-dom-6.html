@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOM And DOM By HTML Class</title>
+  <script>
+
+    function bodyLoad() {
+      const x = document.getElementsByName('myImage');
+      x[0].src = '../images/Bad-Seller.jpg';
+      x[1].src = '../images/Bad-Seller.jpg';
+      alert('Total no of images in page: ' + x.length);
+      console.log(x.length)
+    }
+
+    window.onload = bodyLoad;
+
+  </script>
+
+  <style>
+
+    div {
+      text-align: center;
+    }
+
+    img {
+      border: 3px solid red;
+    }
+  </style>
+</head>
+<body>
+
+  <div>
+    <img name="myImage" width="300" height="300">
+    <img name="myImage" width="300" height="300">
+  </div>
+  
+</body>
+</html>

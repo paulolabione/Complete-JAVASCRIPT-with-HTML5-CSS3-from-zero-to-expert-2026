@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Output Properties</title>
+
+  <script>
+    function deleteClick() {
+      let x = confirm('Record will be deleted');
+      console.log(x);
+      (x == true) ? alert('Record Deleted') : alert('Action Canceled')
+    }
+  </script>
+</head>
+<body>
+  <div>
+    <form action=""><input type="button" value="Delete" onclick="deleteClick()"></form>
+  </div>
+  
+</body>
+</html>

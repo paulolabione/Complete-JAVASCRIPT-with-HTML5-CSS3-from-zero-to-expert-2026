@@ -1,0 +1,29 @@
+header {
+    background-color: red;
+    color: white;
+    text-align: center;
+}
+
+section {
+    background-color: yellow;
+    height: 250px;
+}
+
+footer {
+    background-color: green;
+    color: white;
+    text-align: center;
+}
+
+aside {
+    border-style: dashed;
+    width: 200px;
+    display: block(none);
+    margin-bottom: 30px;
+}
+
+article {
+    border-style: double;
+    width: 100px;
+
+}

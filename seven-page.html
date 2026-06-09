@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div>
+    <h2>Quick navigation</h2>
+    <ol>
+      <li><a id="open-tutorial" href="second-page.html" >View our tutorial</a></li>
+      <li><a id="third-page" href="third-page.html">View our tutorial</a></li>
+      <li><a href="fifth-page.html">View our tutorial</a></li>
+    </ol>
+  </div>
+
+  <script>
+    const openTutorial = document.getElementById('open-tutorial');
+    const thirdPage = document.getElementById('third-page')
+
+    openTutorial.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.open(this.href, 'page', 'width=400', 'height=300');
+    });
+
+    thirdPage.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.open('third-page.html', 'page', 'width=400', 'height=300');
+    });
+
+
+  </script>
+  
+</body>
+</html>

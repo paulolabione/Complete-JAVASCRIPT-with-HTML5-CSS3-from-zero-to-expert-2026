@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form</title>
+
+  <style>
+    table {
+      text-align: center;
+      width: 500px;
+      table-layout: fixed;
+    }
+
+    td {
+      text-align: center;
+    }
+
+    /* td:first-child {
+      text-align: right;
+      padding-right: 10px;
+    } */
+  </style>
+</head>
+<body>
+
+  <form action="">
+    <table>
+      <caption>Registration Form</caption>
+
+      <tr>
+        <td>
+          <label>User Name</label>
+        </td>
+     
+        <td>
+          <input type="text" name="txt-name" placeholder="Max 10 char only"
+          autofocus required maxlength="10" size="20" pattern="A-Z">
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <label>Password</label>
+        </td>
+        
+        <td><input type="password" name="txt-password" placeholder="Password should be 4 to 15 chars"
+          autofocus required maxlength="15" size="20" pattern="[a-z A-Z 0-9]">
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <label>Age</label>
+        </td>
+     
+        <td><input type="number" name="txt-age" min="15" max="30" value="2">
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <label>Email</label>
+        </td>
+     
+        <td>
+          <input type="email" name="txt-email">
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <label>Favorite Color</label>
+        </td>
+     
+        <td>
+          <input type="color" name="txt-color">
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <label>Favorite Cricket Name</label>
+        </td>
+     
+        <td>
+          <input type="text" list="players">
+          <datalist id="players">
+            <option>Sachin</option>
+            <option>Dhoni</option>
+            <option>Dravid</option>
+            <option>Saurav</option>
+          </datalist>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <label>Price Range</label>
+        </td>
+     
+        <td>
+          <input type="range" name="txt-price">
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <label>Upload Photo</label>
+        </td>
+     
+        <td>
+          <input type="file" name="txt-file">
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="2">
+          <input type="submit" value="Register">
+        </td>
+      </tr>
+    
+    </table>
+  </form>
+</body>
+</html>
