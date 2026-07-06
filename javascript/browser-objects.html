@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=, initial-scale=1.0">
+  <title>Browser Objects</title>
+
+  <script>
+
+    let newWindow;
+
+    // function zoom() {
+    //   const image = document.querySelectorAll('img');
+    //   // image[0].style.width = '300px';
+    //   // image[0].style.height = '300px';
+
+    //   Object.assign(image[0].style, {
+    //     width: '200px',
+    //     height: '200px'
+    //   });
+    // }
+
+    function viewLarge() {
+      newWindow = window.open('../images/Red Face.jpg', 'The Red Face', 'width=300, height=300');
+    }
+
+  </script>
+</head>
+<body>
+
+  <div>
+    <img src="../images/Red Face.jpg" width="30" height="30" onclick="viewLarge()">
+    <p>Double click on image to view large</p>
+    <input type="button" value="Close" onclick="newWindow.close()">
+    <input type="button" value="Print" onclick="window.print()">
+  </div>
+  
+</body>
+</html>

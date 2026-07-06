@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contraflow 4</title>
+
+  <script>
+    function checkUser() {
+      let users = [{name: 'John'},
+                   {name: 'David'},
+                   {name: 'Dhoni'},
+                   {name: 'Raina'}
+      ]
+      let userName = document.getElementById('txtName');
+      let msg = document.getElementById('msg');
+
+      console.log(userName.value)
+
+   
+
+      for (let i = 0; i < users.length; i++) {
+
+        if (userName.value === '') {
+        console.log(userName.value);
+          msg.textContent = 'Please enter username';
+          return;
+        }
+    
+        else if (userName.value === users[i].name){
+          msg.textContent = 'Username already taken';
+          return;
+        }
+        else {
+          msg.textContent = `Your new username is ${userName.value}`;
+        }
+      }
+    }
+
+    window.onload = checkUser;
+  </script>
+</head>
+<body>
+
+  <div>
+    <fieldset>
+      <legent>Names</legent>
+      Username:
+      <input type="text" id="txtName" onkeyup="checkUser()">
+      <span id="msg"></span>  
+    </fieldset>
+  </div>
+  
+</body>
+</html>

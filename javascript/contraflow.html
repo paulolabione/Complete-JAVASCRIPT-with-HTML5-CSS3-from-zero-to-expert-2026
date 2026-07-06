@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contraflow</title>
+
+  <script>
+    function selectHardDisk() {
+      const fstHdd = document.getElementById('fstHdd');
+      const txtRam = document.getElementById('txtRam');
+
+      if (parseInt(fstHdd.value) >= 5) {
+        txtRam.disabled = false;
+        fstHdd.disabled = true;
+      }
+    }
+
+    function selectRam() {
+      const txtRam = document.getElementById('txtRam');
+      const fstGraphic = document.getElementById('fstGraphic');
+
+      if (parseInt(txtRam.value) >=4) {
+        fstGraphic.disabled = false;
+        txtRam.disabled = true;
+      }
+    }
+
+    function selectGraphic() {
+      const fstGraphic = document.getElementById('fstGraphic');
+      const btnInstall = document.getElementById('btnInstall');
+
+      if (fstGraphic.value === 'yes') {
+        btnInstall.disabled = false;
+        fstGraphic.disabled = true;
+      }
+    }
+
+    function install() {
+      document.write('Game installed Successfully')
+    }
+
+
+  </script>
+</head>
+<body>
+
+  <div>
+    <fieldset>
+      <legend>Install Game</legend>
+      <dl>
+        <dt>Select available hard disk space</dt>
+        <dd>
+          <select id="fstHdd" oninput="selectHardDisk()">
+            <option value="2">2GB</option>
+            <option value="5">5GB</option>
+            <option value="10">10GB</option>
+          </select>
+        </dd>  <!-- Also work with onchange=""-->
+
+        <dt>Select Available RAM</dt>
+        <dd><input type="number" min="1" max="8" value="1" id="txtRam" disabled onchange="selectRam()"></dd>
+
+        <dt>Is Graphic Card Available</dt>
+        <dd>
+          <select id="fstGraphic" disabled oninput="selectGraphic()">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>  
+        </dd>
+        <br>
+        <input type="button" id="btnInstall" value="install" onclick="install()">
+      </dl>
+    </fieldset>
+  </div>
+  
+</body>
+</html>

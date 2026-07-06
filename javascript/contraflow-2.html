@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charaset="UTF-8">
+    <meta name="viewport" content="width=devide-width, initial-scale=1.0">
+    <title>Contraflow 2</title>
+
+    <style>
+      #msg {
+        text-align: center;
+      }
+    </style>
+
+    <script>
+      function submitClick() {
+        const userDetails = {userName: 'Rambo', pin: 1234, otp: 56789};
+        const userName = document.getElementById('txtName').value;
+        const userCode = parseInt(document.getElementById('txtCode').value);
+        const msg = document.getElementById('msg');
+
+        // userName = txtName.value;
+        // console.log(userName);
+        // userCode = parseInt(txtCode.value);
+        // console.log(userCode);
+        // console.log(typeof(userCode));
+
+        if (userName === userDetails.userName) {
+          if(userDetails.txtCo)
+          msg.textContent = 'You are sign in';
+          msg.style.backgroundColor = 'green';
+        }
+        else {
+          msg.textContent = 'Wrong Username or Pin';
+          msg.style.backgroundColor = 'red';
+        }
+      }   
+    </script>
+  </head>
+  <body>
+    
+    <div>
+      <fieldset>
+        <legend>Payment</legend>
+        <dl>
+          <dt>Name On Card</dt>
+          <dd><input type="text" id="txtName"></dd>
+
+          <dt>Pin/OTP</dt>
+          <dd><input type="text" id="txtCode" placeholder="You can use your OPT"></dd>
+        </dl>
+
+        <input type="button" value="Submit" onclick="submitClick()">
+      </fieldset>
+    </div>
+    <br>
+    <div id="msg"></div>
+  </body>
+</html>

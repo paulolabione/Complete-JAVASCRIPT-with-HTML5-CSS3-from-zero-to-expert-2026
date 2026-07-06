@@ -1,11 +1,76 @@
+<!-- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Output Properties</title>
+
+  <script>
+ 
+    function registerClick() {
+      const name = document.getElementById('txtname');
+      const myDiv = document.getElementById('msg');
+
+      // const name = document.getElementById('txtname').value;
+      // let name = document.getElementById('txtname');
+      // name = name.value;
+      
+      // document.write('Hello ' + (name.value));
+      // myDiv.innerHTML = 'Hello ' + name.value + '.' + '<br>' + 'You have been registered...';
+      myDiv.innerHTML = `Hello ${name.value}.<br><br>You have been registered...<br>Thank you.`
+    }
+  </script>
+</head>
+<body win>
+  <div>
+    <form action="">Enter Name:
+      <input type="text" id="txtname">
+      <input type="button" value="Register" onclick="registerClick()">
+    </form>
+  </div>
+  <br>
+  <div style="background-color: grey;" id="msg"></div>
+  
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>inner-HTML</title>
+
+  <style>
+    #msg {
+      width: 300px;
+      height: 300px;
+      background-color: lightgray;
+    }
+  </style>
+
+  <script>
+    function deleteClick() {
+      x = confirm('Record will be deleted');
+      msg = document.getElementById('msg');
+
+      if (x == true) {
+        msg.innerText = 'Record Deleted';
+        // msg.innerText += 'Record Deleted 2';
+        // msg.textContent += 'Record Deleted 3';
+      }
+      else {
+        msg.innerHTML = "<font color='red'>Action Canceled</font>"
+      }
+    };
+
+    window.onload = deleteClick;
+  </script>
 </head>
 <body>
+
+  <div id="msg"></div>
   
 </body>
 </html>

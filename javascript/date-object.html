@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Object</title>
+
+    <style>
+        div { 
+            text-align: center;
+        }
+    </style>
+
+    <script>
+        function bodyload() {
+            let name = prompt('Enter you name: ');
+            let days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            let months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', ''];
+
+            let now = new Date();
+            let weekday = now.getDay();
+            let day = now.getDate();
+            let month = now.getMonth();
+            let year = now.getFullYear();
+
+            let today = `${days[weekday]} ${day} ${months[month]} ${year}`;
+
+            const msg = document.getElementById('msg');
+            const uname = document.getElementById('uname');
+            const pic = document.getElementById('pic');
+            msg.textContent = today;
+            uname.textContent = `Hello ${name}`;
+            pic.src = '../images/Bad-Seller.jpg'
+
+
+        }
+
+        window.onload = bodyload;
+    </script>
+
+</head>
+<body>
+
+    <div id="msg"></div>  
+    <div>
+        <h2 id="uname"></h2>
+        <br><br>
+        <img src="" alt="" id="pic" width="100" height="100">
+    </div>
+
+    
+</body>
+</html>

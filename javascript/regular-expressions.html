@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <script>
+    function verifyPassword() {
+      const pwd = document.getElementById('txtPwd').value;
+      const msg = document.getElementById('msg');
+      const grade = document.getElementById('grade');
+
+      function showGrade(min, max, value, low, high) {
+        grade.min = min;
+        grade.max = max;
+        grade.value = value;
+        grade.low = low;
+        grade.high = high;
+      }
+
+      let regExp = /(?=.*[A-Z]).{4,15}/;
+
+      if (pwd.match(regExp)) {
+        msg.textContent = 'Strong Password';
+        showGrade(1, 100, 100, 0, 0);
+      }
+      else {
+        if (pwd.length < 4) {
+          msg.textContent = 'Poor Password';
+          showGrade(1, 100, 100, 40, 50);
+        }
+        else {
+          msg.textContent = 'Weak Password';
+          showGrade(1, 100, 100, 40, 80);
+        }
+      }
+    }
+
+    window.onload = verifyPassword;
+  </script>
+</head>
+<body>
+
+  <div>
+    <fieldset>
+      <legend>Password</legend>
+      <input type="password" id="txtPwd" onkeyup="verifyPassword()">
+      <meter value="2" min="1" max="100" low="40" high="80" id="grade"></meter>
+      <span id="msg">Hello</span>
+    </fieldset>
+  </div>
+  
+</body>
+</html>

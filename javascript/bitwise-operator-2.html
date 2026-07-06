@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <script>
+
+    function create() {
+      const container = document.getElementById('container');
+      // let pic = new Image();
+      let pic = document.createElement('img');
+      pic.src = '../images/Red face.jpg';
+      pic.width = '200';
+      pic.height = '200';
+      pic.border = '2';
+      container.append(pic);
+    }
+
+  </script>
+</head>
+<body>
+  <div>
+    <div id="container">
+
+    </div>
+    <br>
+    <input type="button" value="Create Image" onclick="create()">
+  </div>
+</body>
+</html>

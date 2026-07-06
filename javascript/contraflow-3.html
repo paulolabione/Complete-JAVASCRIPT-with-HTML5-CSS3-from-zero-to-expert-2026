@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contraflow 3</title>
+
+    <style>
+        #output {
+            white-space: pre-line;
+        }
+    </style>
+
+    <script>
+        function f1() {
+            const output = document.getElementById('output');
+            let x = 3;
+            switch(x) {
+                case 0:
+                    output.textContent += 'Zero\n'
+                case 1:
+                    output.textContent += 'One\n';
+                    // break;
+                case 2:
+                    output.textContent += 'Two\n';
+                    // break;
+                default: 
+                    output.textContent += 'Enter numbers 0 to 2\n';
+            }
+        }
+
+        window.onload = f1;
+    </script>
+</head>
+<body>
+
+    <p id="output"></p>
+ 
+</body>
+</html>

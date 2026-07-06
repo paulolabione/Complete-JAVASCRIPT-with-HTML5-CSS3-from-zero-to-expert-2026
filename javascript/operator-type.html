@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator Type</title>
+
+  <style>
+    #output {
+      white-space: pre-line;
+    }
+  </style>
+
+  <script>
+
+    function f1() {
+      const output = document.getElementById('output');
+
+      let name = 'John';
+      let age = 23;
+      let isPermanentRole = true;
+      let cities = ['Delhi', 'Lisbon'];
+
+      let getDetails = function(a, b) {
+        return a + b;
+      }
+
+      output.textContent += `Type of Name: ${typeof(name)}\n
+                             Type of Age: ${typeof(age)}\n
+                             Type of Role: ${typeof(isPermanentRole)}\n`;
+    }
+
+    window.onload = f1;
+
+  </script>
+</head>
+<body>
+  <p id="output"></p>
+
+
+  
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt</title>
+
+  <style>
+    #msg {
+      background-color: lightseagreen;
+    }
+  </style>
+
+  <script>
+    function createFolder() {
+      let name = prompt('Folder Name: ', 'New_Folder');
+      console.log(name);
+      let msg = document.getElementById('msg');
+      if (name == null) {
+        msg.innerHTML += `Action Cancelled`;
+        }
+        else if (name == '' || name == 'New_Folder') {
+          msg.innerHTML += `Please enter folder name!!!`;
+        }
+        else {
+          msg.innerHTML += `Folder Name: ${name}`;
+        }  
+      }
+  </script>
+</head>
+<body>
+  <div>
+    <form>
+      <input type="button" value="Create Folder" onclick="createFolder()">
+      <br><br>
+      <div id="msg"></div>
+    </form>
+  </div>
+  
+</body>
+</html>

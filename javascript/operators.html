@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF=8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operators</title>
+
+    <style>
+      table {
+        width: 600px;
+        text-align: center;
+        border: 2px solid black;
+        border-spacing: 5px;
+
+        /* height: 100px; */
+      }
+    </style>
+
+    <script>
+      let images = ["../images/Red Face.jpg", "../images/seeds.jpg",  "../images/Shorts.jpg"];
+      let index = 0;
+
+      function showImage() {
+        document.getElementById('frontImage').src = images[index];
+      }
+
+      function previous() {
+        index--;
+
+        if (index < 0) {
+          index = images.length - 1;
+        }
+
+        showImage()
+      }
+
+      function next() {
+        index++;
+
+        if (index >= images.length) {
+          index = 0;
+        }
+
+        showImage()
+      }
+
+      window.onload = showImage;
+  
+    </script>
+
+  </head>
+  <body>
+    <div>
+      <table>
+        <tr>
+          <td>
+            <input type="button" value="Previous" onclick="previous()">
+          </td>
+          <td>
+            <img id="frontImage" alt="Slideshow image">
+          </td>
+          <td>
+            <input type="button" value="Next" onclick="next()">
+          </td>
+        </tr>
+      </table>
+    </div>
+    
+  </body>
+</html>

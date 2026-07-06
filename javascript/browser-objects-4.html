@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Objects 4</title>
+
+  <script>
+    function bodyload() {
+      console.log(history.length)
+      if (history.length > 3) {
+        alert('Register for more');
+        location.href = 'A1.html';
+      }
+      else {
+        document.write('You can view max 3 pages for free');
+      }
+
+    }
+  </script>
+</head>
+<body onload = 'bodyload()'>
+
+  
+</body>
+</html>

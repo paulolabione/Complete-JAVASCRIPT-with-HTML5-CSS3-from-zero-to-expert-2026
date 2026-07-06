@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <style>
+    .container {
+      /* text-align: center; */
+    }
+
+    table {
+      margin: 0 auto;
+      /* display: inline-block; */
+      border-collapse: collapse;
+      border: 1px solid black;
+    }
+
+    img {
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    td {
+      padding: 8px 12px;
+      text-align: left;
+      border: 1px solid black;
+    }
+
+    .slider {
+      margin-top: 15px;
+    }
+  </style>
+
+  <script>
+    let products = [
+      {Id:1, Name: 'Bad Seller', Price: 45000, Photo: '../images/Bad-Seller.jpg'},
+      {Id:2, Name: 'Red Face', Price: 46000, Photo: '../images/Red Face.jpg'},
+      {Id:3, Name: 'Shorts', Price: 47000, Photo: '../images/Shorts.jpg'},    
+    ];
+
+    let txtRange;
+
+    function showProducts() {
+      const pic = document.getElementById('pic');
+      const productId = document.getElementById('prodId');
+      const productName = document.getElementById('prodName');
+      const productPrice = document.getElementById('prodPrice');
+
+      const index = Number(txtRange.value);
+      if (index < 0 || index >= products.length) return;
+
+      const product = products[index];
+
+     
+
+      pic.src = product.Photo;
+      productId.textContent = product.Id;
+      productName.textContent = product.Name;
+      productPrice.textContent = product.Price;
+    };
+
+    window.onload = function() {
+      txtRange = document.getElementById('txtRange');
+      txtRange.max = products.length - 1;
+      showProducts();
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <table>
+      <tr>
+        <td colspan="2">
+          <img src="" id="pic" width="200" height="200">
+        </td>
+      </tr>
+      <tr>
+        <td>Product Id :</td>
+        <td id="prodId"></td>  
+      </tr>
+      <tr>
+        <td>Product Name :</td>
+        <td id="prodName"></td>
+      </tr>
+      <tr>
+        <td>Product Price :</td>
+        <td id="prodPrice"></td>
+      </tr>
+    </table>
+
+    <div class="slider">
+      <input type="range" id="txtRange" min="0" value="0" oninput="showProducts()"></div>
+  </div>
+  
+</body>
+</html>

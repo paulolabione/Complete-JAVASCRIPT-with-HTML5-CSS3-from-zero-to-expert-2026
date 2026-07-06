@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaSCript Events</title>
+
+  <style>
+    #output {
+      white-space: pre-line;
+    }
+  </style>
+
+  <script>
+    function submitClick(obj, e) {
+      const output = document.getElementById('output');
+      output.textContent = `Button name: ${obj.name}
+                            Button id: ${obj.id}
+                            Button value: ${obj.value}
+                            e: ${e}
+                            Clicked at X: ${e.clientX}
+                            Clicked at Y: ${e.clientY}`; 
+    }
+
+  </script>
+</head>
+<body>
+
+  <p id="output"></p>
+  <input id="myInput" type="button" value="Submit" name="btnSubmit" onclick="submitClick(this, event)">
+  
+</body>
+</html>

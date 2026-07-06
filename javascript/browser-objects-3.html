@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Objects 3</title>
+
+  <style>
+    div {
+      text-align: center;
+    }
+
+    #plug {
+      white-space: pre-line;
+    }
+  </style>
+
+  <script>
+    function getDetails() {
+      let i;
+      document.getElementById('family').textContent = navigator.appName;
+      document.getElementById('lang').textContent = navigator.language;
+      document.getElementById('cookie').textContent = navigator.cookieEnabled;
+      document.getElementById('agent').textContent = navigator.userAgent;
+
+      for (i = 0; i < navigator.plugins.length; i++) {
+        document.getElementById('plug').textContent += navigator.plugins[i].name + '\n';
+      }
+
+      let msg = document.getElementById('msg');
+      if (navigator.plugins['Chrome PDF Viewer'] === undefined) {
+        msg.textContent = 'No';
+      }
+      else {
+        msg.textContent = 'Yes';
+      }
+
+    }
+  </script>
+</head>
+<body>
+
+  <div>
+    <input type="button" value="Get browser details" onclick="getDetails()">
+  </div>
+  <br>
+  <div>
+    <dl>
+      <dt>Browser Family</dt>
+      <dd id="family"></dd>
+
+      <dt>Browser Language</dt>
+      <dd id="lang"></dd>
+
+      <dt>Cookie Enabled</dt>
+      <dd id="cookie"></dd>
+
+      <dt>Supported On</dt>
+      <dd id="agent"></dd>
+
+      <dt>Plugin Supported</dt>
+      <dd id="plug"></dd>
+
+      <dt>Can user view PDF document?</dt>
+      <dd id="msg"></dd>
+    </dl>
+  </div>
+  
+</body>
+</html>

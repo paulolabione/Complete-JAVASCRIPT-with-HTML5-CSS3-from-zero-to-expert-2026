@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <style>
+    #output {
+      white-space: pre-line;
+    }
+  </style>
+
+  <script>
+    function f1() {
+      const pOutput = document.getElementById('output');
+      let product = [1, 'mobile', 13000.50, true];
+      pOutput.textContent += `Inside list: ${product}\n\n`;
+      pOutput.textContent += `Id: ${product[0]}\n Name: ${product[1]}\n Price: ${product[2]}\n Is in stock: ${product[3]}`;
+    }
+    window.onload = f1;
+
+  </script>
+</head>
+<body>
+
+  <p id="output"></p>
+
+</body>
+</html>

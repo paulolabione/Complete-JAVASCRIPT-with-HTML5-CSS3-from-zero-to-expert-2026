@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operators 2</title>
+
+    <style>
+      #msg {
+        text-align: center;
+        white-space: pre-wrap;
+      }
+
+
+    </style>
+
+    <script>
+
+      function submit() {
+        let java = document.getElementById('optJava');
+        let dot = document.getElementById('optDot');
+        let python = document.getElementById('optPython');
+        let msg = document.getElementById('msg');
+
+
+        let courses = '';
+        if (java.checked) {
+          courses += java.value + '\n';
+        }
+        if (dot.checked) {
+          courses += dot.value + '\n';
+        }
+        if (python.checked) {
+          courses += python.value + '\n';
+        }
+
+         msg.textContent = 'Selected  Courses\n\n'+ courses.trim();
+      };
+      
+      window.onload = submit;
+
+    </script>
+  </head>
+  <body>
+
+    <div>
+      <fieldset>
+        <legend>Select Courses</legend>
+        <ul>
+          <li>
+            <input type="checkbox" id="optJava" value="Java">Java</input>
+          </li>
+          <li>
+            <input type="checkbox" id="optDot" value=".Net">Net</input>
+          </li>
+          <li>
+            <input type="checkbox" id="optPython" value="Python">Python</input>
+          </li>
+        </ul>
+        <br>
+        <input type="button" value="Submit" onclick="submit()">
+      </fieldset>
+      <br>
+      <div id="msg"></div>
+    </div>
+    
+  </body>
+</html>

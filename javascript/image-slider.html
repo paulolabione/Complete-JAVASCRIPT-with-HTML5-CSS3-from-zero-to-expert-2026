@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <style>
+
+    #mainDiv {
+      text-align: center;
+    }
+
+
+    table, td {
+      border: 1px solid black;
+      text-align: center;
+    }
+
+  </style>
+
+  <script>
+    function showProducts() {
+      let productNames = ['Samsung TV', 'Iphone', 'Nike shoe', 'Lee Cooper'];
+      let productImages = ['../images/Bad-Seller.jpg', '../images/Red face.jpg', '../images/seeds.jpg', '../images/Shorts.jpg'];
+
+      let prodName = document.getElementById('prodName');
+      let pic = document.getElementById('pic');
+      let prodRange = document.getElementById('txtRange');
+
+      prodName.textContent = productNames[prodRange.value];
+      pic.src = productImages[prodRange.value];
+
+      // for (let item of productNames) {
+      //   prodName.textContent += item;
+      // }
+
+      // for (let images of productImages) {
+      //   pic.src = images;
+      // }
+    }
+
+    window.onload = showProducts;
+  </script>
+</head>
+<body>
+  <div id="mainDiv">
+    <table style="display: inline-block; border-collapse: collapse;" width="400" cellspacing="5" cellpadding="5">
+      <tr>
+        <td id="prodName"></td>
+      </tr>
+      <tr>
+        <td>
+          <img style="object-fit: cover; display: block;" id="pic" width="387" height="200">
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <input type="range" id="txtRange" min="0" max="3" value="0" onchange="showProducts()">
+        </td> 
+      </tr>
+    </table>
+  </div>
+  
+</body>
+</html>

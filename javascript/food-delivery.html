@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Delivery</title>
+</head>
+
+<style>
+  div {
+    font-size: 6px;
+  }
+
+  table {
+    width: 800px;
+    border: 2px solid black;
+    border-spacing: 4px;
+    padding: 4px;
+    text-align: center;
+  }
+
+</style>
+<body>
+
+  <div>
+    <table id="orderForm">
+      <tr>
+        <td>
+          <img src="../images/Red Face.jpg" alt="A Red Face">
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">Customer Details</td>
+      </tr>
+      <tr>
+        <td>Customer Name</td>
+        <td><input type="text" id="txtName"></td>
+      </tr>
+      <tr>
+        <td>Mobile</td>
+        <td><input type="text" id="txtMobile"></td>
+      </tr>
+      <tr>
+        <td>Select a Meal</td>
+      </tr>
+      <tr>
+        <td>
+          <img src="../images/shorts.jpg" alt="">
+          <br>
+          <input type="radio" name="meal" id="optBurgger" value="omgBurger">Burger(&#8377;120/-)</input>
+        </td>
+        <td>
+          <img src="../images/seeds.jpg" alt="">
+          <br>
+          <input type="radio" name="deal" id="optRoller" value="omgRoller">OmgRoller(&#8377;100/-)</input>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          Select Ad-on's
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <img src="../images/Bad-Seller.jpg" alt="">
+          <br>
+          <input type="Checkbox" id="optFries">Large Fries(&#8377;60/-)
+        </td>
+      </tr>
+
+    </table>
+  </div>
+  
+</body>
+</html>

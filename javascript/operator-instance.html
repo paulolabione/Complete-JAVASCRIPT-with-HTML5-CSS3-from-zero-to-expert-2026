@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instance Operator</title>
+
+  <style>
+    #output {
+      white-space: pre-line;
+    }
+  </style>
+
+  <script>
+    function f1() {
+      const output = document.getElementById('output');
+
+      let cities = new Array('Delhi', 'Lisbon');
+      let pic = new Image();
+
+      output.textContent += `cities is an instance of array: ${cities instanceof Array}\n
+                             pic is an instance of image: ${pic instanceof Image}`
+    }
+
+    window.onload = f1;
+  </script>
+</head>
+<body>
+
+  <p id="output"></p>
+
+
+  
+</body>
+</html>

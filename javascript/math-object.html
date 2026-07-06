@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Object</title>
+
+    <style>
+        div {
+            text-align: center;
+        }
+    </style>
+
+    <script>
+        
+        function changeCode() {
+            const msg = document.getElementById('msg');
+
+            let a = Math.floor(Math.random() * 10);
+            let b = Math.floor(Math.random() * 10);
+            let c = Math.floor(Math.random() * 10);
+            let d = Math.floor(Math.random() * 10);
+            let e = Math.floor(Math.random() * 10);
+
+            msg.textContent = `${a}${b}${c}${d}${e}`;
+        }
+
+    </script>
+</head>
+<body>
+
+    <div id="msg">84597</div>
+    <br>
+    <div>
+        <input style="background-color: lightseagreen; border-radius: 3px" type="button" value="Refresh" onclick="changeCode()">
+    </div>
+          
+</body>
+</html>

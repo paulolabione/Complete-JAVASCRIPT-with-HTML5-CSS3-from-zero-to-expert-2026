@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <style>
+    #myDiv {
+      white-space: pre-line;
+    }
+  </style>
+
+  <script>
+    function f1() {
+      let product = {
+        Id: 1, 
+        Name: 'Samsung TV',
+        Price: 45000.53,
+        IsInStock: false,
+        Quantity: 3,
+        ShippedTo: ['Delhi', 'Lisbon'],
+        Total: function () {
+          return product.Quantity*product.Price;
+        }
+      }
+      const elMyDiv = document.getElementById('myDiv');
+      elMyDiv.textContent += `The total is: ${product.Total()}\n`;
+      elMyDiv.textContent += `The first city is: ${product.ShippedTo[0]} \n`;
+
+      console.log(product.Total);
+
+      if (product.IsInStock === true) {
+        stock = 'Available';
+      }
+      else {
+        stock = 'out of stock';
+      };
+    }
+
+    window.onload = f1;
+  </script>
+</head>
+<body>
+  <div id="myDiv"></div>
+  
+</body>
+</html>

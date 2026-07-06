@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Objects 2</title>
+
+  <style>
+    div {
+      text-align: center;
+    }
+
+    dd {
+      background-color: cyan;
+    }
+  </style>
+
+  <script>
+    function getDetails() {
+      document.getElementById('details').style.display = 'block';
+      document.getElementById('host').textContent = location.host;
+
+      let msg = ' ';
+      switch(location.protocol) {
+        case 'http:':
+          msg = 'Page accessed from server and secured';
+          break;
+        case 'file:':
+          msg = 'Page is not accessed from server'
+          break;
+      }
+      console.log(msg);
+      console.log(location.protocol);
+
+      document.getElementById('protocol').textContent = `${msg}: ${location.protocol}`;
+
+      document.getElementById('url').textContent = location.href;
+    }
+  </script>
+</head>
+<body>
+
+  <div>
+    <div>
+      <input type="button" value="Get client location details" onclick="getDetails()">
+      <input type="button" value="Refresh" onclick="location.reload()">
+    </div>
+    
+    <div id="details" style="display: none;">
+      <dl>
+        <dt>Server name/ip address</dt>
+        <dd id="host"></dd>
+        <br>
+        <dt>protocol</dt>
+        <dd id="protocol"></dd>   
+        <br>
+        <dt>URL</dt>
+        <dd id="url"></dd>  
+      </dl>
+
+    </div>
+  </div>
+  
+</body>
+</html>

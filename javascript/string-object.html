@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>String Object</title>
+
+  <style>
+    #output {
+      white-space: pre-line;
+    }
+  </style>
+
+  <script>
+    function f1() {
+      let str = prompt('Enter any string to count the characters.')
+      const output = document.getElementById('output');
+
+      if (str === null) {
+        output.textContent = 'No input entered.';
+        return;
+      }
+
+      output.textContent = `Your message: ${str}   
+                            Total no. of characters: ${str.length}
+                            CharAt index 1: ${str[1]}
+                            'o' is at Index no: ${str.indexOf('o')}
+                            Last index of 'o': ${str.lastIndexOf('o')}
+                            String from index 6: ${str.substring(6)}`;
+    }
+
+    window.onload = f1;
+  </script>
+</head>
+<body>
+  <p id="output"></p>
+  
+</body>
+</html>

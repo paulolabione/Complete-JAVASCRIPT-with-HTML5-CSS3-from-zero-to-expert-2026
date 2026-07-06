@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Value</title>
+
+  <script>
+    function register() {
+      let id = document.getElementById('txtId').value;
+      let name = document.getElementById('txtName').value;
+      let price = document.getElementById('txtPrice').value;
+      let mfd = document.getElementById('txtMfd').value;
+      let yes = document.getElementById('optYes');
+      let no = document.getElementById('optNo');
+
+      let stock = '';
+      if (yes.checked) stock = yes.value;
+      if (no.checked) stock = no.value;
+
+      let cities = document.getElementById('1stCities').value;
+
+      document.getElementById('idInput').innerText = id;
+      document.getElementById('nameInput').innerText = name;
+      document.getElementById('priceInput').innerText = price;
+      document.getElementById('mfdInput').innerText = mfd;
+      document.getElementById('stockInput').innerText = stock;
+      document.getElementById('cityInput').innerText = cities;
+    }
+
+    // window.onload = register;
+  </script>
+
+  <style>
+    table, td {
+      border: 1px solid black;
+      font-weight: bold;
+    }
+  </style>
+
+</head>
+<body>
+  <div>
+    <form action="">
+      <fieldset id="showRegister">
+        <legend>Register Product</legend>
+          <dl>
+            <dt>Product Id</dt>
+            <dd><input type="number" min="1" max="10" id="txtId"></dd>
+            <dt>Product name</dt>
+            <dd><input type="text" id="txtName"></dd>
+            <dt>Product Price</dt>
+            <dd><input type="range" min="1000" max="40000" id="txtPrice"></dd>
+            <dt>Product Manufacture</dt>
+            <dd><input type="date" id="txtMfd"></dd>
+            <dt>Is in stock</dt>
+            <dd>
+              <input type="radio" name="stock" value="Available" id="optYes">Yes
+              <input type="radio" name="stock" value="out-of-stock" id="optNo">No
+            </dd>
+            <dt>Shipped to:</dt>
+            <dd>
+              <select id="1stCities">
+                <option value="Delhi">Delhi</option>
+                <option value="Lisbon">Lisbon</option>
+              </select>
+            </dd>
+          </dl>
+          <br>
+          <input type="button" value="Register" onclick="register()">
+      </fieldset>
+      <fieldset id="showDetails">
+        <legend>Product Details</legend>
+        <table width="400">
+          <tr>
+            <td>Product Id</td>
+            <td id="idInput"></td>
+          </tr>
+          <tr>
+            <td>Product Name</td>
+            <td  id="nameInput"></td>
+          </tr>
+          <tr>
+            <td>Product Price</td>
+            <td id="priceInput"></td>
+          </tr>
+          <tr>
+            <td>Product Manufactured</td>
+            <td id="mfdInput"></td>
+          </tr>
+          <tr>
+            <td>In stock</td>
+            <td id="stockInput"></td>
+          </tr>
+          <tr>
+            <td>Shipped to</td>
+            <td id="cityInput"></td>
+          </tr>
+
+        </table>
+      </fieldset>
+    </form>
+  </div>
+  
+</body>
+</html>

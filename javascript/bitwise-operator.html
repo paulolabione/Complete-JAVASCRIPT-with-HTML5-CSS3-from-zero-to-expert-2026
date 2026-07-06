@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitewise Operator</title>
+
+  <style>
+    #msg {
+      white-space: pre-wrap;
+    }
+  </style>
+
+  <script>
+    function login() {
+      const uName = document.getElementById('txtName');
+      const pwd = document.getElementById('txtPwd');
+      const msg = document.getElementById('msg');
+
+      const userDetails = {
+        userName: 'John',
+        userPassword: 'admin'
+      };
+
+      const userNameInput = uName.value;
+      const passwordInput = pwd.value;
+
+      if (!userNameInput  || !passwordInput) {
+        msg.textContent = '\n\nPlease      fill      both      inputs';
+        msg.style.color = 'orange';
+      }
+      else if (
+        userDetails.userName === userNameInput &&
+        userDetails.userPassword === passwordInput
+      ) {
+        msg.textContent = '\n\nYou are logged in';
+        msg.style.color = 'green';
+      }
+      else {
+        msg.textContent = '\n\nIncorrect login';
+        msg.style.color = 'red';
+      }
+    }
+  </script>
+
+</head>
+<body>
+
+  <div>
+    <fieldset>
+      <legend>Login</legend>
+      <dl>
+        <dt>UserName</dt>
+        <dd><input type="text" id="txtName"></dd>
+        <dt>Password</dt>
+        <dd><input type="password" id="txtPwd"></dd>
+        <br>
+        <input type="button" value="Login" onclick="login()">
+      </dl>
+    </fieldset>
+  </div>
+
+  <div id="msg"></div>
+
+</body>
+</html>

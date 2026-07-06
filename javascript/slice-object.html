@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slice Object</title>
+
+  <style>
+    #output {
+      white-space: pre-line;
+    }
+  </style>
+
+  <script>
+    function f1() {
+      const output = document.getElementById('output');
+
+      let cities = ['Mumbay', 'Chennai', 'Hyderabad', 'Banglore'];
+      let newCities = cities.slice(1, 4);
+      cities.splice(1, 0, 'Goa', 'Pune');
+
+
+      output.textContent += newCities.join(', ') + '\n';
+      output.textContent += cities.join(', ');
+    }
+
+    window.onload = f1;
+  </script>
+</head>
+<body>
+
+  <p id="output"></p>
+  
+</body>
+</html>
